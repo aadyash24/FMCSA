@@ -32,7 +32,7 @@ Outputs (data/fault/output/, no names or addresses, codes only)
   Also copies fault_summary.json to app/public/data/ for the At-Fault tab.
 
 Run from the repo root:
-    python3 data/fault/score_fault.py [--input "~/Desktop/FMCSA Related Crashes"]
+    python3 data/fault/score_fault.py [--input "~/Desktop/FMCSA/Data/FMCSA Related Crashes"]
 """
 
 import argparse
@@ -42,7 +42,7 @@ import os
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_INPUT = os.path.expanduser("~/Desktop/FMCSA Related Crashes")
+DEFAULT_INPUT = os.path.expanduser("~/Desktop/FMCSA/Data/FMCSA Related Crashes")
 OUT_DIR = os.path.join(HERE, "output")
 APP_DATA = os.path.join(HERE, "..", "..", "app", "public", "data")
 

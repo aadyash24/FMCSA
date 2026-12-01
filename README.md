@@ -105,13 +105,13 @@ python3 data/prep_corridors.py
 #    per year). --input takes the processed TITAN export (vw*.txt) or the 10/5
 #    CSV extract (Unit.csv, Person.csv). Until run, coverage.json is a seed with
 #    vehicle coverage only.
-python3 data/prep_coverage.py --input "~/Desktop/FMCSA Related Crashes"
+python3 data/prep_coverage.py --input "~/Desktop/FMCSA/Data/FMCSA Related Crashes"
 
 # 5. Contributing factors -> data/fault/output/factor_crashes.csv, then rerun
 #    step 1 so crashes.json gains party / behCmv / behOther and the Contributing
 #    Factors tab follows the filters. Until then the tab shows a statewide
 #    preview (factors_preview.json, from docs/fault-method/fault_stats2.json).
-python3 data/fault/contributing_factors.py --input "~/Desktop/FMCSA/TITAN Crash Database (Processed)"
+python3 data/fault/contributing_factors.py --input "~/Desktop/FMCSA/Data/TITAN Crash Database (Processed)"
 python3 data/prep_crash_data.py
 
 # Highway placeholder (only if rebuilding it; needs data/raw_geo/ne_10m_roads.geojson

@@ -32,7 +32,7 @@ prep_crash_data.py joins factor_crashes.csv onto crashes.json (columns party,
 behCmv, behOther), so the tab follows the shared filters.
 
 Run from the repo root, then rerun prep_crash_data.py:
-    python3 data/fault/contributing_factors.py --input "~/Desktop/FMCSA/TITAN Crash Database (Processed)"
+    python3 data/fault/contributing_factors.py --input "~/Desktop/FMCSA/Data/TITAN Crash Database (Processed)"
 """
 
 import argparse
@@ -47,7 +47,7 @@ sys.path.insert(0, os.path.join(HERE, ".."))
 from titan import code, crash_years, find, table  # noqa: E402
 
 DEFAULT_CRASHES = os.path.join(HERE, "..", "..", "raw_crash_data.csv")
-DEFAULT_INPUT = os.path.expanduser("~/Desktop/FMCSA Related Crashes")
+DEFAULT_INPUT = os.path.expanduser("~/Desktop/FMCSA/Data/FMCSA Related Crashes")
 OUT_DIR = os.path.join(HERE, "output")
 APP_DATA = os.path.join(HERE, "..", "..", "app", "public", "data")
 

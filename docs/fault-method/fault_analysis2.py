@@ -5,7 +5,7 @@ vwUnit.CommercialVehicleInd is blank for every row in this export.
 import csv, os, json
 from collections import Counter, defaultdict
 
-BASE = os.path.expanduser("~/Desktop/FMCSA/TITAN Crash Database (Processed)")
+BASE = os.path.expanduser("~/Desktop/FMCSA/Data/TITAN Crash Database (Processed)")
 CMV = os.path.expanduser("~/Desktop/FMCSA/tn-cmv-dashboard-handoff/data/raw/CMV_crash_database.csv")
 OUT = "/private/tmp/claude-501/-Users-manu/be1efb42-bd30-403f-8d38-fa03151d29d1/scratchpad/fault_stats2.json"
 

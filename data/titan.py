@@ -2,9 +2,9 @@
 Shared reader for the TITAN unit / person tables, in either format we have:
 
   * the processed TITAN export, pipe-delimited views (vwUnit.txt, vwPerson.txt, ...)
-    e.g. ~/Desktop/FMCSA/TITAN Crash Database (Processed)
+    e.g. ~/Desktop/FMCSA/Data/TITAN Crash Database (Processed)
   * the supervisor's 10/5 CSV extract (Unit.csv, Person.csv, ...)
-    e.g. ~/Desktop/FMCSA Related Crashes
+    e.g. ~/Desktop/FMCSA/Data/FMCSA Related Crashes
 
 table(folder, "unit") finds whichever file exists and yields dict rows with the
 TITAN column names, stripped. Only rows for crash keys in `keys` are yielded,

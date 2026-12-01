@@ -12,7 +12,7 @@ Inputs
 Output  app/public/data/coverage.json
 
 Run from the repo root:
-    python3 data/prep_coverage.py --input "~/Desktop/FMCSA Related Crashes"
+    python3 data/prep_coverage.py --input "~/Desktop/FMCSA/Data/FMCSA Related Crashes"
 """
 
 import argparse
@@ -24,7 +24,7 @@ from titan import code, crash_years, table
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CRASHES = os.path.join(HERE, "..", "raw_crash_data.csv")
-DEFAULT_INPUT = os.path.expanduser("~/Desktop/FMCSA Related Crashes")
+DEFAULT_INPUT = os.path.expanduser("~/Desktop/FMCSA/Data/FMCSA Related Crashes")
 NON_MOTOR_VEHICLE = "05"  # UnitTypeCde 05: a unit record that is not a vehicle (TITAN data dictionary)
 OUT = os.path.join(HERE, "..", "app", "public", "data", "coverage.json")
 

@@ -19,7 +19,7 @@ are 0. Pass the processed export for the full driver records.
 
 Run from the repo root (needs matplotlib):
     python3 data/fault/factor_heatmap.py
-    python3 data/fault/factor_heatmap.py --input "~/Desktop/FMCSA/TITAN Crash Database (Processed)"
+    python3 data/fault/factor_heatmap.py --input "~/Desktop/FMCSA/Data/TITAN Crash Database (Processed)"
 
 Options: --who all|cmv|other (default all), --from-csv to replot from the
 counts file without rereading the TITAN tables.
@@ -44,7 +44,7 @@ from titan import code, crash_years, find, table  # noqa: E402
 
 DEFAULT_CRASHES = os.path.join(HERE, "..", "..", "raw_crash_data.csv")
 # Same source as the Overview coverage chart (app/public/data/coverage.json), so the two agree.
-DEFAULT_INPUT = os.path.expanduser("~/Desktop/FMCSA Related Crashes")
+DEFAULT_INPUT = os.path.expanduser("~/Desktop/FMCSA/Data/FMCSA Related Crashes")
 OUT_DIR = os.path.join(HERE, "output")
 FIG_DIR = os.path.join(HERE, "..", "..", "docs", "presentation")
 APP_JSON = os.path.join(HERE, "..", "..", "app", "public", "data", "factor_heatmap.json")
