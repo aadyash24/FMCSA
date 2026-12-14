@@ -32,7 +32,7 @@ UNIT_DIRS = [
     os.path.expanduser("~/Documents/01_Active_Projects/FMCSA-CMV-Research/Data/TITAN Crash Database (Processed)"),
     os.path.expanduser("~/Documents/01_Active_Projects/FMCSA-CMV-Research/Data/FMCSA Related Crashes"),
 ]
-AGENCY_LOOKUP = os.path.expanduser("~/Desktop/Clean Up/FMCSA/TITAN Crash Database (Processed)/vwLookup_Agency.txt")
+AGENCY_LOOKUP = os.path.expanduser("~/Documents/01_Active_Projects/FMCSA-CMV-Research/Data/TITAN Crash Database (Processed)/vwLookup_Agency.txt")
 FAULT_CSV = os.path.join(os.path.dirname(__file__), "fault", "output", "fault_crashes.csv")
 FACTOR_CSV = os.path.join(os.path.dirname(__file__), "fault", "output", "factor_crashes.csv")
 
