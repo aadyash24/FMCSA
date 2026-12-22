@@ -5,16 +5,16 @@ interstates and state routes. Built as a static site (Vite + React + Leaflet)
 deployed to GitHub Pages, with R/Python used offline for data prep.
 
 Sections: Overview (project, team, data coverage), Exploratory Analysis,
-Manner of Collision, Corridor Analysis (interstates, US routes and state routes;
+Corridor Analysis (interstates, US routes and state routes;
 preliminary, on placeholder highway lines), and Contributing Factors (which
 driver behaviors were coded, for whom; replaces the old At-Fault tab). The layout follows the UConn CT
 Crash FMCSA dashboard: count tiles and gauges on the left, map in the centre,
 charts to the right and below, dark theme by default. A slide-out Filters panel
-(year, county, FMCSA reportable criteria, severity, vehicles, manner, route
+(year, county, FMCSA reportable criteria, severity, vehicles, route
 class, road surface, weather, light, work zone, intersection, school bus,
 agency) applies to the map and every chart on every tab; the year range also
-sits in the header on every tab. `?tab=factors` (or `explore`, `manner`,
-`corridor`) links straight to a tab; old `?tab=fault` links still work.
+sits in the header on every tab. `?tab=factors` (or `explore`,
+`corridor`) links straight to a tab; old `?tab=fault` and `?tab=manner` links still work.
 
 **Presentation mode** hides the tabs still under construction (shows Overview,
 Exploratory Analysis, Corridor Analysis; the Overview lists the rest as in
@@ -53,7 +53,7 @@ FMCSA/
 │   │   │   ├── TnMap.tsx           Leaflet map, interstate/state-route layers
 │   │   │   └── ModeSelector.tsx
 │   │   ├── modes/            One file per tab (Overview, DataExploration,
-│   │   │                     MannerOfCollision, CorridorAnalysis, FaultAnalysis)
+│   │   │                     CorridorAnalysis, ContributingFactors)
 │   │   └── lib/              Crash table + filtering, shared types, fetch hook
 │   └── public/data/          Generated JSON/GeoJSON the app fetches at runtime
 ├── data/

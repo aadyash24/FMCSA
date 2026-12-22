@@ -12,7 +12,7 @@ import type { DashboardMode } from "./lib/types";
  *
  * Edit PRESENTATION_TABS to change what is shown.
  */
-export const ALL_TABS: DashboardMode[] = ["overview", "explore", "manner", "corridor", "factors"];
+export const ALL_TABS: DashboardMode[] = ["overview", "explore", "corridor", "factors"];
 export const PRESENTATION_TABS: DashboardMode[] = ["overview", "explore", "corridor"];
 
 export function isPresentation(): boolean {

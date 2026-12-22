@@ -45,11 +45,6 @@ const SECTIONS: { mode: DashboardMode; title: string; body: string }[] = [
     body: "Counts and frequencies of CMV crashes by year, severity, vehicles involved, FMCSA crash type, weather, light and county.",
   },
   {
-    mode: "manner",
-    title: "Manner of Collision",
-    body: "Pick rear-end, angle, head-on and other collision types to see where they happen and how severe they are.",
-  },
-  {
     mode: "corridor",
     title: "Corridor Analysis",
     body: "Choose an interstate, US route or state route and follow its crashes mile by mile, end to end, with the busiest sections and metro areas marked.",
@@ -206,7 +201,7 @@ export default function Overview({
         <ul>
           <li>
             Crashes: Tennessee TITAN crash reports involving a commercial motor vehicle, 2015–2025. Codes (severity,
-            manner of collision, weather, light) follow the TITAN data dictionary.
+            weather, light) follow the TITAN data dictionary.
           </li>
           <li>Highways: placeholder public roads data until the TDOT Road Geometrics file is loaded.</li>
           <li>County boundaries: US Census.</li>

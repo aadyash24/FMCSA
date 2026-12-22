@@ -4,7 +4,6 @@ import "./ModeSelector.css";
 const MODES: { id: DashboardMode; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "explore", label: "Exploratory Analysis" },
-  { id: "manner", label: "Manner of Collision" },
   { id: "corridor", label: "Corridor Analysis" },
   { id: "factors", label: "Contributing Factors" },
 ];

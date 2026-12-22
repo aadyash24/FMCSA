@@ -28,7 +28,6 @@ const FMCSA_OPTIONS: { id: FmcsaType; label: string; hint: string }[] = [
 ];
 
 const LISTS: { field: ListField; label: string; search?: boolean }[] = [
-  { field: "manner", label: "Manner of collision" },
   { field: "route", label: "Route class" },
   { field: "surface", label: "Road surface condition" },
   { field: "weather", label: "Weather" },

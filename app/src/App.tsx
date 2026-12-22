@@ -6,7 +6,6 @@ import FilterPanel from "./components/FilterPanel";
 import YearRangeControl from "./components/YearRange";
 import Overview from "./modes/Overview";
 import DataExploration from "./modes/DataExploration";
-import MannerOfCollision from "./modes/MannerOfCollision";
 import CorridorAnalysis from "./modes/CorridorAnalysis";
 import ContributingFactors from "./modes/ContributingFactors";
 import type { FactorsMeta, FactorsPreview, FaultSummary } from "./modes/ContributingFactors";
@@ -26,6 +25,7 @@ const TABS = visibleTabs();
 function tabFromUrl(): DashboardMode {
   let t = new URLSearchParams(window.location.search).get("tab");
   if (t === "fault") t = "factors"; // old links to the At-Fault tab
+  if (t === "manner") t = "explore"; // the Manner of Collision tab was removed
   return TABS.includes(t as DashboardMode) ? (t as DashboardMode) : "overview";
 }
 
@@ -148,7 +148,6 @@ function App() {
         </main>
       )}
       {data && mode === "explore" && <DataExploration {...common} />}
-      {data && mode === "manner" && <MannerOfCollision {...common} />}
       {data && mode === "corridor" && <CorridorAnalysis {...common} corridors={corridors} />}
       {data && mode === "factors" && (
         <ContributingFactors {...common} summary={faultSummary} preview={factorsPreview} meta={factorsMeta} />

@@ -85,10 +85,6 @@ export default function DataExploration({ data, rows, filters, theme, renderMap 
     [data, rows]
   );
 
-  const severityByManner = useMemo(
-    () => crossTab(data, rows, "manner", "severity").sort((a, b) => rowTotal(b, severityKeys) - rowTotal(a, severityKeys)),
-    [data, rows, severityKeys]
-  );
   const severityByRoute = useMemo(
     () => crossTab(data, rows, "route", "severity").sort((a, b) => rowTotal(b, severityKeys) - rowTotal(a, severityKeys)),
     [data, rows, severityKeys]
@@ -235,7 +231,6 @@ export default function DataExploration({ data, rows, filters, theme, renderMap 
           <Panel
             className="grow-2"
             tabs={[
-              { label: "Severity by manner", content: stackedBySeverity(severityByManner, "manner", 170) },
               { label: "Severity by route class", content: stackedBySeverity(severityByRoute, "route", 110) },
               {
                 label: "FMCSA criteria",

@@ -92,7 +92,6 @@ export default function CorridorAnalysis({ data, rows, corridors, filters, theme
     const c = countBy(data, currentRows ?? [], "severity");
     return SEVERITY_ORDER.filter((k) => k !== "Unknown").map((k) => ({ severity: k, count: c.find((r) => r.label === k)?.count ?? 0 }));
   }, [data, currentRows]);
-  const manner = useMemo(() => countBy(data, currentRows ?? [], "manner"), [data, currentRows]);
 
   if (!corridors) return <div className="app-loading">Loading corridor data…</div>;
 
@@ -290,22 +289,6 @@ export default function CorridorAnalysis({ data, rows, corridors, filters, theme
                           ))}
                           <LabelList dataKey="count" position="right" fontSize={10.5} fill={text} formatter={(v) => fmt(Number(v))} />
                         </Bar>
-                      </BarChart>
-                    </ResponsiveContainer>
-                  </div>
-                ),
-              },
-              {
-                label: "Manner",
-                content: (
-                  <div className="chart-fill">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={manner} layout="vertical" margin={{ left: 4, right: 10 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke={grid} horizontal={false} />
-                        <XAxis type="number" stroke={axis} fontSize={11} />
-                        <YAxis dataKey="label" type="category" width={170} stroke={axis} fontSize={10.5} interval={0} />
-                        <Tooltip contentStyle={tip} formatter={(v) => [fmt(Number(v)), "Crashes"]} />
-                        <Bar dataKey="count" fill={PALETTE[0]} radius={[0, 3, 3, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>

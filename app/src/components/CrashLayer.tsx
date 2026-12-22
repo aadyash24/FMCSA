@@ -94,7 +94,7 @@ export default function CrashLayer({ data, rows, theme, colorFor, rankFor, popup
     const zoom = map.getZoom();
     const radius = radiusForZoom(zoom);
 
-    const { lat: lats, lon: lons, year: years, severity, manner } = data.cols;
+    const { lat: lats, lon: lons, year: years, severity } = data.cols;
     const inView: number[] = [];
     for (const i of eligible) {
       if (bounds.contains([lats[i] as number, lons[i] as number])) inView.push(i);
@@ -117,7 +117,7 @@ export default function CrashLayer({ data, rows, theme, colorFor, rankFor, popup
         fillOpacity: theme === "dark" ? 0.8 : 0.72,
       });
       marker.bindPopup(
-        `<strong>${label}</strong><br/>${years[i]} · ${data.keys.manner[manner[i]]}<br/>${
+        `<strong>${label}</strong><br/>${years[i]}<br/>${
           data.keys.county[data.cols.county[i]]
         } County${popupExtra ? `<br/>${popupExtra(i)}` : ""}<br/><span style="color:#666">${lat.toFixed(4)}, ${lon.toFixed(4)}</span>`
       );
