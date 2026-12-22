@@ -1,0 +1,36 @@
+.risk-chips {
+  flex-wrap: wrap;
+}
+
+.risk-legend__unit {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+.risk-selected {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.risk-note {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.table-wrap tr.is-selected td {
+  background: var(--surface-2, rgba(120, 140, 180, 0.15));
+}
+
+.risk-legend .swatch {
+  width: 16px;
+  height: 5px;
+  border-radius: 2px;
+}

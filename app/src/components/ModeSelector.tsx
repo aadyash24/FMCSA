@@ -5,6 +5,7 @@ const MODES: { id: DashboardMode; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "explore", label: "Exploratory Analysis" },
   { id: "corridor", label: "Corridor Analysis" },
+  { id: "risk", label: "Risk Assessment" },
   { id: "factors", label: "Contributing Factors" },
 ];
 

@@ -50,6 +50,11 @@ const SECTIONS: { mode: DashboardMode; title: string; body: string }[] = [
     body: "Choose an interstate, US route or state route and follow its crashes mile by mile, end to end, with the busiest sections and metro areas marked.",
   },
   {
+    mode: "risk",
+    title: "Risk Assessment",
+    body: "Road sections ranked by how many more CMV crashes they have than similar roads carrying similar traffic, using OpenStreetMap and FHWA traffic data. Preliminary.",
+  },
+  {
     mode: "factors",
     title: "Contributing Factors",
     body: "Which driver behaviors police coded (speeding, distraction, impairment), whether for the CMV driver or the non-CMV driver, and how the ranking shifts between them.",
@@ -121,8 +126,8 @@ export default function Overview({
         <h2>Where, how and why commercial vehicles crash in Tennessee</h2>
         <p className="overview-hero__lead">
           This dashboard brings together a decade of police-reported crashes involving commercial motor vehicles
-          (trucks and buses) in Tennessee. Use it to see how many crashes happen, how severe they are, how vehicles
-          collide, which driver behaviors are coded, and which stretches of road see the most crashes.
+          (trucks and buses) in Tennessee. Use it to see how many crashes happen, how severe they are, which driver
+          behaviors are coded, which stretches of road see the most crashes, and which carry more risk than similar roads.
         </p>
         {stats && (
           <div className="overview-stats">

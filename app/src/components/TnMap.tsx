@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { MapContainer, TileLayer, GeoJSON, LayersControl, Pane, Polyline, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import type { Layer, LeafletMouseEvent, PathOptions } from "leaflet";
@@ -153,6 +154,10 @@ export interface TnMapProps {
     rankFor: (i: number) => number;
     popupExtra: (i: number) => string;
   };
+  /** Extra map layer drawn above the road network (e.g. risk sections). Dims the network under it. */
+  overlay?: ReactNode;
+  /** Replaces the crash-point part of the legend while an overlay is shown. */
+  overlayLegend?: ReactNode;
 }
 
 export default function TnMap({
@@ -167,8 +172,10 @@ export default function TnMap({
   highlight,
   onRouteClick,
   colorBy,
+  overlay,
+  overlayLegend,
 }: TnMapProps) {
-  const dimRoads = !!highlight;
+  const dimRoads = !!highlight || !!overlay;
   const styleFor = useMemo(() => {
     const table = stylesFor(theme, dimRoads);
     return (feature?: GeoJSON.Feature<GeoJSON.Geometry, HighwayProps>): PathOptions => {
@@ -360,6 +367,8 @@ export default function TnMap({
           </>
         )}
 
+        {overlay}
+
         {data && showCrashes && (!networkOnly || highlight) && (
           <CrashLayer
             data={data}
@@ -374,6 +383,8 @@ export default function TnMap({
       </MapContainer>
 
       <div className="tn-map-legend">
+        {overlayLegend}
+        {!overlayLegend && (<>
         <label className="tn-map-legend__head">
           <input type="checkbox" checked={showCrashes} onChange={(e) => setShowCrashes(e.target.checked)} />
           <span>{colorBy ? colorBy.title : networkOnly ? "Crashes on the selected route" : "Crash points"}</span>
@@ -416,6 +427,8 @@ export default function TnMap({
             </p>
           </>
         )}
+
+        </>)}
 
         <div className="tn-map-legend__county">
           <span>{county ? `Focused: ${county} County` : "Click a county to focus"}</span>

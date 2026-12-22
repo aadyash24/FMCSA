@@ -6,7 +6,9 @@ deployed to GitHub Pages, with R/Python used offline for data prep.
 
 Sections: Overview (project, team, data coverage), Exploratory Analysis,
 Corridor Analysis (interstates, US routes and state routes;
-preliminary, on placeholder highway lines), and Contributing Factors (which
+preliminary, on placeholder highway lines), Risk Assessment (road sections
+ranked by CMV crashes above what similar roads with similar traffic have;
+preliminary, see `docs/risk-method/RISK_METHOD.md`), and Contributing Factors (which
 driver behaviors were coded, for whom; replaces the old At-Fault tab). The layout follows the UConn CT
 Crash FMCSA dashboard: count tiles and gauges on the left, map in the centre,
 charts to the right and below, dark theme by default. A slide-out Filters panel
@@ -14,7 +16,7 @@ charts to the right and below, dark theme by default. A slide-out Filters panel
 class, road surface, weather, light, work zone, intersection, school bus,
 agency) applies to the map and every chart on every tab; the year range also
 sits in the header on every tab. `?tab=factors` (or `explore`,
-`corridor`) links straight to a tab; old `?tab=fault` and `?tab=manner` links still work.
+`corridor`, `risk`) links straight to a tab; old `?tab=fault` and `?tab=manner` links still work.
 
 **Presentation mode** hides the tabs still under construction (shows Overview,
 Exploratory Analysis, Corridor Analysis; the Overview lists the rest as in
@@ -114,6 +116,14 @@ python3 data/prep_coverage.py --input "~/Documents/01_Active_Projects/FMCSA-CMV-
 python3 data/fault/contributing_factors.py --input "~/Documents/01_Active_Projects/FMCSA-CMV-Research/Data/TITAN Crash Database (Processed)"
 python3 data/prep_crash_data.py
 
+# 6. Risk Assessment -> risk.json. Needs two downloads in data/raw_geo/ first:
+#    OpenStreetMap roads (lanes, speed) and FHWA HPMS traffic (AADT, trucks).
+curl -L -o data/raw_geo/tennessee-latest.osm.pbf https://download.geofabrik.de/north-america/us/tennessee-latest.osm.pbf
+python3 data/osm/extract_osm_roads.py data/raw_geo/tennessee-latest.osm.pbf data/raw_geo/tn_osm_roads.geojson
+python3 data/hpms/download_hpms.py "f_system<=4" data/raw_geo/hpms_tn_2024_fsys1to4.geojson
+python3 data/hpms/download_hpms.py "f_system=5" data/raw_geo/hpms_tn_2024_fsys5.geojson
+python3 data/prep_risk.py
+
 # Highway placeholder (only if rebuilding it; needs data/raw_geo/ne_10m_roads.geojson
 # and data/raw_geo/us_states.geojson, see prep_highways.py for sources)
 python3 data/prep_highways.py
@@ -167,8 +177,12 @@ means the `base` value stopped matching the repo name.
 - [ ] Swap in real TDOT highway geometry
 - [x] Push to the GitHub repo + live on Pages
 - [ ] County choropleth (needs TN county polygons)
-- [ ] Mode 2: Risk Assessment (needs spec)
-- [ ] Mode 3: Predictive Modeling (needs a trained model)
+- [x] Mode 2: Risk Assessment, first version (OSM + HPMS traffic, negative
+      binomial model + Empirical Bayes; preliminary)
+- [ ] Mode 3: Predictive Modeling (the risk model's predictions are the start;
+      needs year-by-year traffic and a severity model)
+- [x] Removed the Manner of Collision tab (Dec 2026 meeting)
+- [ ] Full road and traffic data from TDOT (draft request in docs/data-requests/)
 - [x] Plausible-fault framework, reframed as Contributing Factors (10/15 meeting)
 - [x] Corridor analysis for US and state routes
 - [x] Presentation mode (hide in-progress tabs)

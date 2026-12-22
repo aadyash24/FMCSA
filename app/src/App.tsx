@@ -7,6 +7,7 @@ import YearRangeControl from "./components/YearRange";
 import Overview from "./modes/Overview";
 import DataExploration from "./modes/DataExploration";
 import CorridorAnalysis from "./modes/CorridorAnalysis";
+import RiskAssessment from "./modes/RiskAssessment";
 import ContributingFactors from "./modes/ContributingFactors";
 import type { FactorsMeta, FactorsPreview, FaultSummary } from "./modes/ContributingFactors";
 import { visibleTabs } from "./config";
@@ -87,6 +88,8 @@ function App() {
       highlight={o.highlight}
       onRouteClick={o.onRouteClick}
       colorBy={o.colorBy}
+      overlay={o.overlay}
+      overlayLegend={o.overlayLegend}
     />
   );
 
@@ -149,6 +152,7 @@ function App() {
       )}
       {data && mode === "explore" && <DataExploration {...common} />}
       {data && mode === "corridor" && <CorridorAnalysis {...common} corridors={corridors} />}
+      {data && mode === "risk" && <RiskAssessment {...common} />}
       {data && mode === "factors" && (
         <ContributingFactors {...common} summary={faultSummary} preview={factorsPreview} meta={factorsMeta} />
       )}
